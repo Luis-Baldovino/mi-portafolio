@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #11071F;
+  --color-sidebar: #1A0B2E;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .hamburger-line {
+    @apply bg-white w-8 h-1 rounded-full duration-300
+  }
+}
