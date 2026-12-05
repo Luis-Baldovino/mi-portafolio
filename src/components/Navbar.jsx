@@ -43,7 +43,7 @@ export default function Navbar() {
                     </button>
 
                     <div className="bg-sidebar fixed z-40 top-0 left-0 w-64 h-dvh pt-20 px-6 pb-6 overflow-y-auto">
-                        <ul className="flex flex-col gap-6 text-white">
+                        <ul className="flex flex-col gap-6 text-white text-lg">
                             {navLinks.map((link) => (
                                 <li key={link.href}>
                                     <a href={link.href} onClick={closeMenu}>
