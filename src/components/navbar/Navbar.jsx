@@ -68,7 +68,7 @@ export default function Navbar() {
                 </>
             )}
 
-            <div className="hidden md:flex items-center justify-between py-2.5 px-5 rounded-full border border-white/10 bg-surface max-w-7xl mx-auto">
+            <div className="hidden md:flex items-center justify-between py-3 px-5 rounded-full border border-white/10 bg-surface max-w-7xl mx-auto">
                 <span>LuisDev.</span>
                 <ul className="flex items-center gap-8">
                     {navLinks.map((link) => (
