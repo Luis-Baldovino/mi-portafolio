@@ -8,7 +8,7 @@
   font-display: swap;
 
   font-family: "ClashDisplay";
-  src : url("./assets/fonts/clashdisplay/ClashDisplay-Variable.ttf") format("truetype");
+  src: url("./assets/fonts/clashdisplay/ClashDisplay-Variable.ttf") format("truetype");
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
@@ -18,14 +18,15 @@
   --color-background: #111111;
   --color-surface: #0D0D0D;
   --color-grid-dot: #ffffff20;
+
   --font-mono: "JetBrains Mono", monospace;
-  --font: "ClashDisplay", monospace;
+  --font-display: "ClashDisplay", sans-serif;
 }
 
 @layer base {
   body {
-    background-color: var(--color-background);
-    min-height: 100dvh;
+    @apply bg-background min-h-dvh font-display text-white;
+    
     background-image: radial-gradient(var(--color-grid-dot) 1px, transparent 1px);
     background-size: 24px 24px;
   }
@@ -37,15 +38,22 @@
   }
 
   .nav-link {
-    @apply relative inline-block
-    text-white/60  hover:text-white focus-visible:text-white
-    transition-colors duration-200
-    after:content-[''] after:absolute after:left-0 after:bottom-px
-    after:h-0.5 after:w-0 after:bg-white after:rounded-full
-    after:transition-all after:duration-300 after:ease-in-out;
+    @apply relative inline-block text-white/60 hover:text-white focus-visible:text-white transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-px after:h-0.5 after:w-0 after:bg-white after:rounded-full after:transition-all after:duration-300 after:ease-in-out;
   }
 
-  .nav-link-active{
+  .nav-link-active {
     @apply text-white after:w-full;
+  }
+
+  .action-link {
+    @apply flex-1 flex items-center justify-center gap-2 border border-white text-xs font-semibold py-3
+  }
+
+  .action-link-secondary {
+    @apply text-white hover:bg-white hover:text-surface;
+  }
+
+  .social-link {
+    @apply border border-white p-2 text-white hover:bg-white hover:text-surface transition-colors duration-400
   }
 }
