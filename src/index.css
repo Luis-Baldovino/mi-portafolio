@@ -6,6 +6,12 @@
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
+
+  font-family: "ClashDisplay";
+  src : url("./assets/fonts/clashdisplay/ClashDisplay-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme {
@@ -13,6 +19,7 @@
   --color-surface: #0D0D0D;
   --color-grid-dot: #ffffff20;
   --font-mono: "JetBrains Mono", monospace;
+  --font: "ClashDisplay", monospace;
 }
 
 @layer base {
