@@ -3,6 +3,10 @@ import { FaInstagram } from "react-icons/fa6";
 import { LuLinkedin } from "react-icons/lu";
 import { FiGithub } from "react-icons/fi";
 import { AiOutlineMail } from "react-icons/ai";
+import Lanyard from "./lanyard/Lanyard";
+import cardFront from "../../assets/lanyard/card-front.webp"
+import cardBack from "../../assets/lanyard/card-back.webp"
+import band from "../../assets/lanyard/band.png"
 
 const socialLinks = [
   {
@@ -34,9 +38,9 @@ const socialLinks = [
 export default function About() {
 
   return (
-    <section id="home" className="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col lg:flex-row lg:items-center justify-center gap-10">
+    <section id="home" className="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col lg:flex-row lg:items-center justify-center lg:justify-start gap-10">
       {/* Información personal */}
-      <div className="flex flex-col lg:flex-1 gap-4 lg:gap-8">
+      <div className="relative z-10 flex flex-col lg:w-1/2 gap-4 lg:gap-8">
         <p className="text-xs text-white font-semibold">PORTAFOLIO 2026 / WEB + MÓVIL + ANÁLISIS DE DATOS</p>
         <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold">Luis Baldovino</h1>
         <p className="text-white">Egresado de Ingeniería de Sistemas, apasionado por el desarrollo de software y el análisis de datos. Tengo experiencia en desarrollo web Frontend y Backend, aplicaciones móviles y proyectos enfocados en el procesamiento y la visualización de datos.</p>
@@ -75,9 +79,18 @@ export default function About() {
         </div>
       </div>
 
-      {/* Imagen personal */}
-      <div className="hidden lg:flex lg:flex-1 items-center justify-center">
-        <h1>foto</h1>
+      {/* carnet interactivo */}
+      <div className="hidden lg:block absolute top-0 left-0 w-full h-dvh">
+        <Lanyard
+        frontImage={cardFront}
+        backImage={cardBack}
+        strapImage={band}
+        imageFit="cover"
+        anchor="right"
+        size={0.5}
+        strapLength={0.5}
+        intro
+        interactive/>
       </div>
     </section>
   )
