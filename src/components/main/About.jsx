@@ -3,10 +3,12 @@ import { FaInstagram } from "react-icons/fa6";
 import { LuLinkedin } from "react-icons/lu";
 import { FiGithub } from "react-icons/fi";
 import { AiOutlineMail } from "react-icons/ai";
-import Lanyard from "./lanyard/Lanyard";
 import cardFront from "../../assets/lanyard/card-front.webp"
 import cardBack from "../../assets/lanyard/card-back.webp"
 import band from "../../assets/lanyard/band.png"
+import { lazy, Suspense } from "react";
+import useMediaQuery from "../../hooks/useMediaQuery"
+const Lanyard = lazy(() => import("./lanyard/Lanyard"));
 
 const socialLinks = [
   {
@@ -36,6 +38,8 @@ const socialLinks = [
 ]
 
 export default function About() {
+
+  const isDesktop = useMediaQuery("(min-width: 64rem)")
 
   return (
     <section id="home" className="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col lg:flex-row lg:items-center justify-center lg:justify-start gap-10">
@@ -80,18 +84,22 @@ export default function About() {
       </div>
 
       {/* carnet interactivo */}
-      <div className="hidden lg:block absolute top-0 left-0 w-full h-dvh">
-        <Lanyard
-        frontImage={cardFront}
-        backImage={cardBack}
-        strapImage={band}
-        imageFit="cover"
-        anchor="right"
-        size={0.5}
-        strapLength={0.5}
-        intro
-        interactive/>
-      </div>
+      {isDesktop && (
+        <div className="absolute top-0 left-0 w-full h-dvh z-0">
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage={cardFront}
+              backImage={cardBack}
+              strapImage={band}
+              anchor="right"
+              size={0.5}
+              strapLength={0.5}
+              intro
+              interactive
+            />
+          </Suspense>
+        </div>
+      )}
     </section>
   )
 }
