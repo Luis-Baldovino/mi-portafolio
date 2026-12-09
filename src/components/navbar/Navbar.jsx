@@ -27,7 +27,7 @@ export default function Navbar() {
     }
 
     return (
-        <nav className="p-4 font-mono text-sm text-white">
+        <nav className="relative z-20 p-4 font-mono text-sm text-white">
 
             {/*hamburger-btn*/}
             <button
