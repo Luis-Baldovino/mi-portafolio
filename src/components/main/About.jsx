@@ -88,7 +88,7 @@ export default function About() {
         <div className="absolute top-0 left-0 w-full h-dvh z-0">
           <Suspense fallback={null}>
             <Lanyard
-              frontImage={cardFront}
+              frontImage={cardBack}
               backImage={cardBack}
               strapImage={band}
               anchor="right"
